@@ -1,54 +1,58 @@
 # AUTO_API_SCREENPLAY
 
-Automatizacion de API de reservas con:
-- Java 17
-- Serenity BDD
-- Cucumber
-- Screenplay + Screenplay REST
-- Gradle
+Automatizacion de API con Java 17, Serenity BDD, Cucumber y Screenplay REST.
 
-## Flujo automatizado
+## HU cubierta
 
-La suite ejecuta un flujo E2E de reservas:
-1. Autenticacion de colaborador
-2. Crear reserva (`POST /bookings/reservations`)
-3. Consultar reserva (`GET /bookings/reservations/{id}`)
-4. Actualizar reserva (`PUT /bookings/reservations/{id}`)
-5. Consultar reserva actualizada (`GET /bookings/reservations/{id}`)
+- `HU-02`: Crear reserva manual desde modulo administrador (en capa API).
 
-La automatizacion valida disponibilidad antes de crear para evitar solapamientos.
+Feature:
+- `src/test/resources/features/gestion_reservas_locacion.feature`
 
-## Prerrequisitos
+Runner:
+- `com.sofka.reservas.api.runners.BookingReservationRunner`
 
-- Backend arriba y accesible en `http://localhost:8080`
-- Java 17
+## Escenarios automatizados (HU-02)
 
-## Ejecucion de pruebas
-
-Desde esta carpeta:
-
-```bash
-./gradlew test
-```
-
-En Windows:
-
-```powershell
-.\gradlew.bat test
-```
+- Creacion manual de reserva exitosa.
+- Intento de creacion con conflicto de horario.
+- Intento de creacion con datos incompletos.
 
 ## Configuracion
 
-Base URL por defecto:
-- `http://localhost:8080`
+Valores por defecto:
+- `api.base.url=http://localhost:8080`
+- `api.admin.email=prueba.admin@demo.com`
+- `api.admin.password=admin123`
+- `api.user.password=Sofka123`
 
-Se puede sobreescribir por linea de comandos:
+Sobrescritura por linea de comandos:
 
-```bash
-./gradlew test -Dapi.base.url=http://localhost:8080 -Dapi.user.password=Sofka123
+```powershell
+.\gradlew.bat clean test -Dapi.base.url=http://localhost:8080 -Dapi.admin.email=prueba.admin@demo.com -Dapi.admin.password=admin123 -Dapi.user.password=Sofka123
+```
+
+## Prerrequisitos
+
+- Backend disponible en `http://localhost:8080`
+- Datos base cargados (usuarios no admin y espacios activos)
+- Java 17+
+
+## Ejecucion
+
+Suite completa:
+
+```powershell
+.\gradlew.bat clean test aggregate --rerun-tasks
+```
+
+Solo runner de HU-02:
+
+```powershell
+.\gradlew.bat test --tests com.sofka.reservas.api.runners.BookingReservationRunner --rerun-tasks
 ```
 
 ## Reportes
 
-Reporte Serenity:
-- `target/site/serenity/index.html`
+- Gradle: `build/reports/tests/test/index.html`
+- Serenity: `target/site/serenity/index.html`

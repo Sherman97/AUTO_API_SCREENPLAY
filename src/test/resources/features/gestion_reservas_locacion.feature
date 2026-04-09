@@ -1,25 +1,25 @@
 # language: es
-Característica: Gestion de reservas de locacion
+Característica: HU02 crear reserva manual desde modulo administrador
+  Como usuario administrador autenticado
+  Quiero crear reservas manuales para otros usuarios
+  Para gestionar solicitudes operativas manteniendo el control de disponibilidad
 
-  Escenario: Crear una reserva de locacion para una reunion de trabajo
-    Dado que el usuario colaborador se encuentra autenticado en la plataforma
-    Cuando registra una reserva de locacion indicando la fecha y la franja horaria requeridas
-    Entonces el sistema registra exitosamente la reserva
+  Escenario: Creacion manual de reserva exitosa
+    Dado que el administrador esta autenticado en el sistema
+    Y el espacio esta disponible para la fecha y franja horaria seleccionadas
+    Cuando registra una reserva manual indicando usuario locacion fecha hora de inicio y hora de fin
+    Entonces el sistema registra la reserva en estado Confirmada
+    Y retorna el mensaje Reserva creada exitosamente
 
-  Escenario: Consultar una reserva de locacion
-    Dado que existe una reserva de locacion registrada
-    Dado que el usuario colaborador se encuentra autenticado en la plataforma
-    Cuando consulta la reserva
-    Entonces el sistema muestra la informacion correspondiente de la reserva
+  Escenario: Intento de creacion con conflicto de horario
+    Dado que el administrador esta autenticado en el sistema
+    Y existe una reserva activa para la misma locacion fecha y franja horaria solapada
+    Cuando intenta registrar una nueva reserva con esas mismas condiciones para otro usuario
+    Entonces el sistema bloquea la creacion de la reserva
+    Y retorna el mensaje El horario seleccionado se solapa con una reserva existente
 
-  Escenario: Actualizar la franja horaria de una reserva de locacion
-    Dado que existe una reserva de locacion registrada
-    Dado que el usuario colaborador se encuentra autenticado en la plataforma
-    Cuando actualiza la franja horaria de la reserva
-    Entonces el sistema guarda exitosamente los cambios de la reserva
-
-  Escenario: Consultar una reserva de locacion actualizada
-    Dado que existe una reserva de locacion actualizada
-    Dado que el usuario colaborador se encuentra autenticado en la plataforma
-    Cuando consulta la reserva
-    Entonces el sistema muestra la informacion actualizada de la reserva
+  Escenario: Intento de creacion con datos incompletos
+    Dado que el administrador esta autenticado en el sistema
+    Cuando intenta registrar una reserva sin diligenciar sede espacio o fecha
+    Entonces el sistema no crea la reserva
+    Y reporta errores de validacion para los campos obligatorios faltantes
